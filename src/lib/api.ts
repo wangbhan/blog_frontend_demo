@@ -24,9 +24,27 @@ const api = axios.create({
 // 请求拦截器 - 添加token
 api.interceptors.request.use((config) => {
   if (typeof window !== 'undefined') {
-    const token = localStorage.getItem('token');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+    // 直接从 localStorage 读取 zustand persist 存储的数据
+    const stored = localStorage.getItem('user-storage');
+    console.log('[API Interceptor] user-storage raw:', stored);
+    if (stored) {
+      try {
+        const parsed = JSON.parse(stored);
+        console.log('[API Interceptor] Parsed storage:', parsed);
+        const { state } = parsed;
+        console.log('[API Interceptor] State:', state);
+        console.log('[API Interceptor] Token:', state?.token);
+        if (state?.token) {
+          config.headers.Authorization = `Bearer ${state.token}`;
+          console.log('[API Interceptor] Authorization header set');
+        } else {
+          console.warn('[API Interceptor] No token found in state');
+        }
+      } catch (e) {
+        console.error('[API Interceptor] Failed to parse user storage:', e);
+      }
+    } else {
+      console.warn('[API Interceptor] No user-storage found in localStorage');
     }
   }
   return config;
@@ -38,8 +56,8 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       if (typeof window !== 'undefined') {
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
+        // 清除 zustand persist 存储
+        localStorage.removeItem('user-storage');
         window.location.href = '/login';
       }
     }

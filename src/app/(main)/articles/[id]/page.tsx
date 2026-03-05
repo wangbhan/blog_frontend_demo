@@ -12,6 +12,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Eye, Heart, Calendar, ArrowLeft, Edit } from 'lucide-react';
 import { useUserStore } from '@/store/userStore';
 import { CommentSection } from '@/components/comment/CommentSection';
+import { MarkdownRenderer } from '@/components/markdown/MarkdownRenderer';
 
 export default function ArticleDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -132,7 +133,7 @@ export default function ArticleDetailPage({ params }: { params: Promise<{ id: st
 
       {/* 文章内容 */}
       <div className="prose prose-neutral dark:prose-invert max-w-none mb-12">
-        <div dangerouslySetInnerHTML={{ __html: article.content }} />
+        <MarkdownRenderer content={article.content} />
       </div>
 
       {/* 点赞按钮 */}

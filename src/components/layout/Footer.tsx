@@ -1,26 +1,39 @@
-import { Github, Twitter, Mail, Heart } from 'lucide-react';
+import { Github, Mail, Heart, Sparkles, Coffee } from 'lucide-react';
+import { siteConfig } from '@/lib/config';
 
 export function Footer() {
   return (
-    <footer className="border-t bg-muted/30">
+    <footer className="border-t bg-gradient-to-b from-background to-muted/30">
+      {/* 装饰性顶部渐变线 */}
+      <div className="h-1 bg-gradient-to-r from-violet-500 via-purple-500 to-cyan-500" />
+
       <div className="container py-8 md:py-12">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Copyright */}
+          {/* Copyright - 增强效果 */}
           <div className="flex items-center text-sm text-muted-foreground">
-            <span>&copy; {new Date().getFullYear()} MyBlog. Made with</span>
-            <Heart className="h-4 w-4 mx-1 text-red-500 fill-red-500 animate-pulse" />
-            <span>by Author</span>
+            <Sparkles className="h-4 w-4 mr-2 text-violet-500 animate-pulse" />
+            <span>&copy; {new Date().getFullYear()} {siteConfig.name}. Made with</span>
+            <Heart className="h-4 w-4 mx-1 text-rose-500 fill-rose-500 animate-pulse" />
+            <span>by {siteConfig.author.name}</span>
+            <Coffee className="h-4 w-4 ml-1 text-amber-500" />
           </div>
 
-          {/* Social Links */}
+          {/* Social Links - 增强效果 */}
           <div className="flex items-center space-x-4">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="GitHub">
+            <a
+              href={siteConfig.social.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-violet-500 transition-all hover:scale-110"
+              aria-label="GitHub"
+            >
               <Github className="h-5 w-5" />
             </a>
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Twitter">
-              <Twitter className="h-5 w-5" />
-            </a>
-            <a href="mailto:hello@example.com" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Email">
+            <a
+              href={`mailto:${siteConfig.author.email}`}
+              className="text-muted-foreground hover:text-purple-500 transition-all hover:scale-110"
+              aria-label="Email"
+            >
               <Mail className="h-5 w-5" />
             </a>
           </div>
