@@ -2,6 +2,8 @@
 
 一个现代化的个人博客系统前端，基于 Next.js 15 和 React 19 构建。
 
+后端相关地址：https://github.com/wangbhan/blog_backend_demo
+
 ## 技术栈
 
 ### 核心框架
